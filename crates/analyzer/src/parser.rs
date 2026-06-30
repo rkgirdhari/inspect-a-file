@@ -45,7 +45,7 @@ impl FileParser {
 
         let file_type = classify_file(&ext);
         let bytes = fs::read(path).await?;
-        let size = bytes.len() as u64;
+        let size = bytes.len() as u32;
         let content_hash = hash_content(&bytes);
 
         let (language, line_count, keywords, dependencies, todo_count, error_count, has_tests) =

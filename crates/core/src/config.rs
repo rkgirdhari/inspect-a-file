@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, specta::Type)]
 pub struct AppConfig {
     pub hotkey: HotkeyConfig,
     pub ai: AiConfig,
@@ -19,7 +19,7 @@ impl Default for AppConfig {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, specta::Type)]
 pub struct HotkeyConfig {
     pub ctrl: bool,
     pub shift: bool,
@@ -38,7 +38,7 @@ impl Default for HotkeyConfig {
     }
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, specta::Type)]
 #[serde(rename_all = "lowercase")]
 pub enum MouseButton {
     Left,
@@ -46,7 +46,7 @@ pub enum MouseButton {
     Middle,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, specta::Type)]
 pub struct AiConfig {
     pub provider: AiProvider,
     pub ollama_base_url: String,
@@ -69,14 +69,14 @@ impl Default for AiConfig {
     }
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, specta::Type)]
 #[serde(rename_all = "lowercase")]
 pub enum AiProvider {
     Ollama,
     OpenAi,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, specta::Type)]
 pub struct DbConfig {
     pub path: String,
 }
@@ -92,7 +92,7 @@ impl Default for DbConfig {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, specta::Type)]
 pub struct UiConfig {
     pub overlay_color: String,
     pub overlay_opacity: f32,

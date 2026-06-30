@@ -1,7 +1,6 @@
 <script lang="ts">
     import { currentFiles, currentSummary, currentScan, isLoading, isLoading as isScanning } from '$lib/stores/scan';
     import FileList from './FileList.svelte';
-    import SummaryCard from './SummaryCard.svelte';
     import MaturityGauge from './MaturityGauge.svelte';
 
     let activeTab: 'files' | 'summary' | 'languages' = 'files';

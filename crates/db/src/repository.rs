@@ -352,7 +352,7 @@ impl Database {
     pub async fn save_summary(&self, report: &AggregatedReport, scan_id: Uuid, duration_ms: u64) -> anyhow::Result<()> {
         let now = Utc::now();
 
-        let files_by_type: std::collections::HashMap<String, usize> = report.files_by_type.clone();
+        let files_by_type: std::collections::HashMap<String, u32> = report.files_by_type.clone();
         let languages: Vec<String> = report.languages.clone();
         let frameworks: Vec<String> = report.frameworks.clone();
         let top_keywords: Vec<String> = report.top_keywords.clone();

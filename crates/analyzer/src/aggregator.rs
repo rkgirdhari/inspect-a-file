@@ -22,10 +22,10 @@ impl Aggregator {
         let folders = results.iter().filter(|r| r.file_type == FileType::Folder).count();
 
         // Total size
-        let total_size: u64 = results.iter().map(|r| r.size).sum();
+        let total_size: u32 = results.iter().map(|r| r.size).sum();
 
         // Files by type
-        let mut files_by_type: HashMap<String, usize> = HashMap::new();
+        let mut files_by_type: HashMap<String, u32> = HashMap::new();
         for result in results {
             let type_str = match result.file_type {
                 FileType::Code => "code",
@@ -108,12 +108,12 @@ impl Aggregator {
 
         AggregatedReport {
             id: Uuid::new_v4(),
-            total_items,
-            files,
-            folders,
+            total_items: total_items as u32,
+            files: files as u32,
+            folders: folders as u32,
             files_by_type,
             total_size,
-            max_depth,
+            max_depth: max_depth as u32,
             synopsis,
             languages,
             frameworks,
@@ -122,7 +122,7 @@ impl Aggregator {
             relevance,
             items: results.to_vec(),
             analyzed_at: Utc::now(),
-            duration_ms,
+            duration_ms: duration_ms as u32,
         }
     }
 
@@ -130,7 +130,7 @@ impl Aggregator {
         results: &[FileAnalysisResult],
         languages: &[String],
         frameworks: &[String],
-        total_size: u64,
+        total_size: u32,
     ) -> String {
         let mut parts = Vec::new();
 
@@ -354,7 +354,7 @@ fn format_count(count: usize, singular: &str) -> String {
     }
 }
 
-fn format_size(bytes: u64) -> String {
+fn format_size(bytes: u32) -> String {
     const UNITS: &[&str] = &["B", "KB", "MB", "GB", "TB"];
     let mut size = bytes as f64;
     let mut unit_idx = 0;

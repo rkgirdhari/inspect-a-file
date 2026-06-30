@@ -103,13 +103,13 @@ pub async fn analyze_paths(
         match tauri::async_runtime::spawn_blocking(move || engine.analyze(&req)).await {
             Ok(Ok(results)) => {
                 let total_files = results.iter().filter(|r| r.file_type != fi_core::FileType::Folder).count();
-                let total_size: u64 = results.iter().map(|r| r.size).sum();
+                let total_size: u32 = results.iter().map(|r| r.size).sum();
                 let duration_ms = 0u64;
 
                 let _ = db.insert_files_batch(&results, scan_id_clone).await;
                 let report = Aggregator::aggregate(&results, goal.as_deref(), None, duration_ms);
                 let _ = db.save_summary(&report, scan_id_clone, duration_ms).await;
-                let _ = db.complete_scan(scan_id_clone, total_files, 0, total_size).await;
+                let _ = db.complete_scan(scan_id_clone, total_files, 0, total_size as u64).await;
 
                 let _ = app_clone.emit("scan-complete", &serde_json::json!({
                     "scan_id": scan_id_clone.to_string(),

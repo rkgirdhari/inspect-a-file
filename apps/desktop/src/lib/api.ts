@@ -1,68 +1,25 @@
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
+import type {
+  AnalysisRequest,
+  AggregatedReport,
+  SelectionEvent,
+  AppConfig,
+} from '@file-inspector/shared-types';
 
-export interface AnalysisRequest {
-  paths: string[];
-  goal?: string;
-  context?: string;
-  depth?: 'shallow' | 'deep' | 'recursive';
-  includeHidden?: boolean;
-}
-
-export interface AggregatedReport {
-  id: string;
-  total_items: number;
-  folders: number;
-  files: number;
-  files_by_type: Record<string, number>;
-  total_size: number;
-  max_depth: number;
-  synopsis: string;
-  languages: string[];
-  frameworks: string[];
-  top_keywords: string[];
-  completion: {
-    code_implementation: number;
-    test_coverage: number;
-    documentation: number;
-    configuration: number;
-    overall_maturity: number;
-    assessment: string;
-  };
-  relevance?: {
-    score: number;
-    matched_items: Array<{
-      path: string;
-      score: number;
-      reason: string;
-      suggested_action: 'inspect' | 'skip' | 'high-priority';
-    }>;
-    recommendation: string;
-  };
-  items: any[];
-  analyzed_at: string;
-  duration_ms: number;
-}
-
-export interface SelectionEvent {
-  start_x: number;
-  start_y: number;
-  end_x: number;
-  end_y: number;
-  modifiers: { ctrl: boolean; shift: boolean; alt: boolean };
-  timestamp: string;
-  screen_id: string;
-  deep: boolean;
-}
+// Re-export types for convenience
+export type { AnalysisRequest, AggregatedReport, SelectionEvent, AppConfig };
 
 export interface ScanRecord {
   id: string;
-  created_at: string;
-  paths: string[];
-  goal: string | null;
-  context: string | null;
-  total_items: number;
-  duration_ms: number;
+  started_at: string;
+  completed_at: string | null;
+  root_path: string;
+  total_files: number;
+  total_folders: number;
+  total_size: number;
+  status: string;
+  error_message: string | null;
 }
 
 export interface GoalRecord {
@@ -100,29 +57,4 @@ export async function getConfig(): Promise<AppConfig> {
 
 export function onSelectionComplete(callback: (event: SelectionEvent) => void) {
   return listen<SelectionEvent>('selection-complete', (e) => callback(e.payload));
-}
-
-export interface AppConfig {
-  hotkey: {
-    ctrl: boolean;
-    shift: boolean;
-    alt: boolean;
-    mouse_button: 'left' | 'right' | 'middle';
-  };
-  ai: {
-    provider: 'ollama' | 'openai';
-    ollama_base_url: string;
-    ollama_model: string;
-    openai_api_key: string | null;
-    openai_model: string;
-    temperature: number;
-  };
-  database: {
-    path: string;
-  };
-  ui: {
-    overlay_color: string;
-    overlay_opacity: number;
-    panel_width: number;
-  };
 }

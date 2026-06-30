@@ -9,6 +9,14 @@
     "beforeDevCommand": "",
     "beforeBuildCommand": ""
   },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis"],
+    "icon": ["icons/icon.ico"],
+    "category": "DeveloperTool",
+    "shortDescription": "Codebase analysis tool with tree-sitter parsing and AI-powered synopses",
+    "longDescription": "File Inspector analyzes codebases using tree-sitter parsing, AI-powered synopsis generation, and heuristic fallbacks. Built with Rust + Tauri + SvelteKit + SQLite."
+  },
   "app": {
     "windows": [
       {

@@ -13,3 +13,10 @@ dirs = "5.0"
 parking_lot = { workspace = true }
 tokio = { workspace = true, features = ["fs"] }
 anyhow = { workspace = true }
+specta = { version = "=2.0.0-rc.25", features = ["derive", "collect", "chrono", "uuid"] }
+specta-typescript = "0.0.12"
+specta-serde = "0.0.12"
+
+[[bin]]
+name = "export-types"
+path = "src/bin/export_types.rs"

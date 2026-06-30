@@ -9,7 +9,7 @@ use encoding_rs::Encoding;
 
 /// The main analysis engine. Traverses file systems and analyzes files in parallel.
 pub struct AnalysisEngine {
-    max_file_size: u64,
+    max_file_size: u32,
     max_files: usize,
 }
 
@@ -23,7 +23,7 @@ impl Default for AnalysisEngine {
 }
 
 impl AnalysisEngine {
-    pub fn new(max_file_size: u64, max_files: usize) -> Self {
+    pub fn new(max_file_size: u32, max_files: usize) -> Self {
         Self { max_file_size, max_files }
     }
 
@@ -189,7 +189,7 @@ impl AnalysisEngine {
             }
         };
 
-        let size = metadata.len();
+        let size = metadata.len() as u32;
         let last_modified = metadata.modified()
             .ok()
             .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())

@@ -91,7 +91,7 @@
                     bind:value={manualPaths}
                     placeholder="Paste file/folder paths (one per line)..."
                     class="flex-1 px-3 py-2 bg-gray-800 border border-gray-700 rounded text-sm focus:outline-none focus:border-blue-500"
-                    on:keydown={(e: KeyboardEvent) => e.key === 'Enter' && handleManualAnalyze()}
+                    on:keydown={(e) => e.key === 'Enter' && handleManualAnalyze()}
                 />
                 <button
                     on:click={handleManualAnalyze}
