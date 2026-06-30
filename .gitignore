@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.target/
+target/
+
+# Build outputs
+dist/
+build/
+.svelte-kit/
+
+# Generated type declarations (from shared-types / svelte-kit)
+packages/shared-types/*.d.ts
+apps/desktop/src/app.d.ts
+
+# Bundled JS output from shared-types
+packages/shared-types/*.js
+
+# Source maps
+*.map
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Testing
+coverage/
+.nyc_output/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Excalidraw (if used)
+*.excalidraw

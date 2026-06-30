@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schema.tauri.dev/config/2",
+  "productName": "File Inspector",
+  "version": "0.5.0",
+  "identifier": "com.fileinspector.app",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "",
+    "beforeBuildCommand": ""
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "File Inspector",
+        "width": 1200,
+        "height": 800,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": "default-src blob: data: filesystem: ws: wss: http: https: tauri: 'unsafe-eval' 'unsafe-inline' 'self'; script-src 'unsafe-eval'; img-src 'self' data:;"
+    }
+  }
+}

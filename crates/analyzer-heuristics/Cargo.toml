@@ -1,0 +1,12 @@
+[package]
+name = "fi-analyzer-heuristics"
+version = "0.5.0"
+edition = "2021"
+
+[dependencies]
+fi-core = { path = "../../crates/core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }

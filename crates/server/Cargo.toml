@@ -1,0 +1,17 @@
+[package]
+name = "fi-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+fi-core = { path = "../core" }
+fi-analyzer = { path = "../analyzer" }
+fi-ai = { path = "../ai" }
+fi-db = { path = "../db" }
+axum = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+anyhow = { workspace = true }

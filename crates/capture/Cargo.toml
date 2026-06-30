@@ -1,0 +1,13 @@
+[package]
+name = "fi-capture"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+fi-core = { path = "../core" }
+tokio = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }
+rdev = "0.5"
+parking_lot = "0.12"
+chrono = { workspace = true }
